@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+
+<!--
+  @author      Gaby Suriel
+  @assignment  JavaScript Part 2
+  @file        js2_ec.html
+  @problem     Extra Credit
+-->
+
+<head>
+<meta charset="utf-8">
+<title>Extra Credit</title>
+
+<style>
+body {
+    background-color: #f8f5ef;
+    font-family: Georgia, "Times New Roman", serif;
+    color: #0b1f3a;
+}
+
+.container {
+    width: 80%;
+    max-width: 700px;
+    margin: 60px auto;
+    background: #ffffff;
+    padding: 40px;
+    border: 1px solid #d8d2c8;
+}
+
+h1 {
+    text-align: center;
+    font-weight: normal;
+    letter-spacing: 1px;
+}
+
+/* Section Layout */
+.select-section,
+.list-section {
+    text-align: center;
+    margin-top: 30px;
+}
+
+/* Select Box */
+select {
+    width: 200px;
+    border: 1px solid #b89b5e;
+    padding: 5px;
+}
+
+/* Buttons */
+button {
+    background: #0b1f3a;
+    color: white;
+    border: 1px solid #0b1f3a;
+    padding: 6px 12px;
+    margin-top: 10px;
+    cursor: pointer;
+    font-family: Georgia, serif;
+}
+
+button:hover {
+    background: white;
+    color: #0b1f3a;
+}
+
+
+#stateList {
+    width: 200px;
+    margin: 0 auto;
+    padding: 15px;
+    border: 1px solid #b89b5e;
+    background: #faf9f6;
+    min-height: 40px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Extra Credit</h1>
+
+    <div class="select-section">
+        <select id="states" size="6"></select><br>
+        <button id="addBtn">Add State</button>
+    </div>
+
+    <div class="list-section">
+        <div id="stateList"></div>
+        <button id="clearBtn">Clear States</button>
+    </div>
+</div>
+
+<script>
+
+var original = [
+    "California",
+    "Oregon",
+    "Washington",
+    "Florida",
+    "Maine",
+    "New York",
+    "North Carolina",
+    "South Carolina",
+    "Virginia",
+    "Hawaii"
+];
+
+var chosen = [];
+
+window.onload = function()
+{
+    populateSelect();
+
+    document.getElementById("addBtn").onclick = addState;
+    document.getElementById("clearBtn").onclick = clearStates;
+};
+
+function populateSelect()
+{
+    var sel = document.getElementById("states");
+
+    sel.innerHTML = "";
+
+    for (var i = 0; i < original.length; i++)
+    {
+        var choice = document.createElement("option");
+        choice.text = original[i];
+        choice.value = original[i];
+
+        sel.add(choice);
+    }
+
+    sel.selectedIndex = 0;
+}
+
+function addState()
+{
+    var sel = document.getElementById("states");
+
+    if (sel.selectedIndex == -1)
+        return;
+
+    var item = sel.value;
+
+    chosen.push(item);
+
+    sel.remove(sel.selectedIndex);
+
+    updateList();
+}
+
+function updateList()
+{
+    var box = document.getElementById("stateList");
+
+    if (chosen.length == 0)
+    {
+        box.innerHTML = "";
+        return;
+    }
+
+    var s = "<ol>";
+
+    for (var i = 0; i < chosen.length; i++)
+    {
+        s += "<li>" + chosen[i] + "</li>";
+    }
+
+    s += "</ol>";
+
+    box.innerHTML = s;
+}
+
+function clearStates()
+{
+    chosen = [];
+
+    document.getElementById("stateList").innerHTML = "";
+
+    populateSelect();
+}
+
+</script>
+
+</body>
+</html>

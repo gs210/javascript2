@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+
+<!--
+  @author      Gaby Suriel
+  @assignment  JavaScript Part 2
+  @file        js2_ec.html
+  @problem     Extra Credit
+-->
+
+<head>
+<meta charset="utf-8">
+<title>Extra Credit</title>
+
+<style>
+body {
+    background-color: #f8f5ef;
+    font-family: Georgia, "Times New Roman", serif;
+    color: #0b1f3a;
+}
+
+.container {
+    width: 80%;
+    max-width: 700px;
+    margin: 60px auto;
+    background: #ffffff;
+    padding: 40px;
+    border: 1px solid #d8d2c8;
+}
+
+h1 {
+    text-align: center;
+    font-weight: normal;
+    letter-spacing: 1px;
+}
+
+.select-section,
+.list-section {
+    text-align: center;
+    margin-top: 30px;
+}
+
+select {
+    width: 200px;
+    border: 1px solid #b89b5e;
+    padding: 5px;
+}
+
+button {
+    background: #0b1f3a;
+    color: white;
+    border: 1px solid #0b1f3a;
+    padding: 6px 12px;
+    margin-top: 10px;
+    cursor: pointer;
+    font-family: Georgia, serif;
+}
+
+button:hover {
+    background: white;
+    color: #0b1f3a;
+}
+
+#list-of-states {
+    width: 200px;
+    margin: 0 auto;
+    padding: 15px;
+    border: 1px solid #b89b5e;
+    background: #faf9f6;
+    min-height: 40px;
+}
+
+#list-of-states ol {
+    margin: 0;
+    padding-left: 20px;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Extra Credit</h1>
+
+    <p style="text-align:center; margin-top:15px; letter-spacing:0.5px;">
+        Select a state from the provided list. Click <strong>Add State</strong> to move it below.
+        Added states will be removed from the list. Click <strong>Clear States</strong> to add them back to the list.
+    </p>
+
+    <div class="select-section">
+        <select id="states" size="6"></select><br>
+        <button id="add-button">Add State</button>
+    </div>
+
+    <div class="list-section">
+        <div id="list-of-states"></div>
+        <button id="clear-button">Clear States</button>
+    </div>
+
+</div>
+
+<script>
+
+var availableStates = [
+    "California",
+    "Oregon",
+    "Washington",
+    "Florida",
+    "Maine",
+    "New York",
+    "North Carolina",
+    "South Carolina",
+    "Virginia",
+    "Hawaii"
+];
+
+var userSelected = [];
+
+window.onload = function()
+{
+    selectBox();
+    document.getElementById("add-button").onclick = addState;
+    document.getElementById("clear-button").onclick = clear;
+};
+
+function selectBox()
+{
+    var select = document.getElementById("states");
+    select.innerHTML = "";
+
+    for (var i = 0; i < availableStates.length; i++)
+    {
+        var option = document.createElement("option");
+        option.text = availableStates[i];
+        option.value = availableStates[i];
+        select.add(option);
+    }
+
+    select.selectedIndex = 0;
+}
+
+function addState()
+{
+    var select = document.getElementById("states");
+
+    if (select.selectedIndex == -1)
+        return;
+
+    var chosenState = select.value;
+
+    userSelected.push(chosenState);
+    select.remove(select.selectedIndex);
+
+    updateList();
+}
+
+function updateList()
+{
+    var div = document.getElementById("list-of-states");
+
+    if (userSelected.length == 0)
+    {
+        div.innerHTML = "";
+        return;
+    }
+
+    var statesOutput = "<ol>";
+
+    for (var i = 0; i < userSelected.length; i++)
+    {
+        statesOutput += "<li>" + userSelected[i] + "</li>";
+    }
+
+    statesOutput += "</ol>";
+
+    div.innerHTML = statesOutput;
+}
+
+function clear()
+{
+    userSelected = [];
+    document.getElementById("list-of-states").innerHTML = "";
+    selectBox();
+}
+
+
+</script>
+
+</body>
+</html>

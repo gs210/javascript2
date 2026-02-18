@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+
+<!--
+  @author      Gaby Suriel
+  @assignment  JavaScript Part 2
+  @file        js2_3.html
+  @problem     Problem 3
+-->
+
+<head>
+<meta charset="utf-8">
+<title>Problem 3</title>
+
+<style>
+body {
+    background-color: #f8f5ef;
+    font-family: Georgia, "Times New Roman", serif;
+    color: #0b1f3a;
+}
+
+.container {
+    width: 80%;
+    max-width: 700px;
+    margin: 60px auto;
+    background: #ffffff;
+    padding: 40px;
+    border: 1px solid #d8d2c8;
+}
+
+h1 {
+    text-align: center;
+    font-weight: normal;
+    letter-spacing: 1px;
+}
+
+.output-section {
+    text-align: center;
+    margin-top: 30px;
+}
+
+#answer {
+    width: 220px;
+    margin: 0 auto;
+    padding: 20px;
+    border: 1px solid #b89b5e;
+    background: #faf9f6;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Problem 3</h1>
+
+    <div class="output-section">
+        <div id="answer"></div>
+    </div>
+</div>
+
+<script>
+
+/* Chose names from Sherlock Holmes :) */
+var names = "Sherlock, Watson, Moriarty, Lestrade, Mycroft";
+
+var arr = names.split(", ");
+
+var items = arr.map(function(item) {
+    return "<li>" + item + "</li>";
+});
+
+var s = "<ol>" + items.join("") + "</ol>";
+
+document.getElementById("answer").innerHTML = s;
+
+</script>
+
+</body>
+</html>

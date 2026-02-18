@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+
+<!--
+  @author      Gaby Suriel
+  @assignment  JavaScript Part 2
+  @file        js2_5.html
+  @problem     Problem 5
+-->
+
+<head>
+<meta charset="utf-8">
+<title>Problem 5</title>
+
+<style>
+body {
+    background-color: #f8f5ef;
+    font-family: Georgia, "Times New Roman", serif;
+    color: #0b1f3a;
+}
+
+.container {
+    width: 80%;
+    max-width: 700px;
+    margin: 60px auto;
+    background: #ffffff;
+    padding: 40px;
+    border: 1px solid #d8d2c8;
+}
+
+h1 {
+    text-align: center;
+    font-weight: normal;
+    letter-spacing: 1px;
+}
+
+.input-section,
+.button-section {
+    text-align: center;
+    margin-top: 25px;
+}
+
+input[type=text] {
+    width: 200px;
+    padding: 8px;
+    border: 1px solid #b89b5e;
+}
+
+input[type=button] {
+    background: #0b1f3a;
+    color: #ffffff;
+    border: 1px solid #0b1f3a;
+    padding: 8px 16px;
+    margin: 8px;
+    cursor: pointer;
+    font-family: Georgia, serif;
+}
+
+input[type=button]:hover {
+    background: #ffffff;
+    color: #0b1f3a;
+}
+
+</style>
+
+<script>
+
+window.onload = function()
+{
+    document.getElementById("hello-button").onclick = speak;
+
+    document.getElementById("bye-button").onclick = speak;
+
+    document.getElementById("greetings-button").onclick = speak;
+
+};
+
+function speak(e)
+{
+    var prefix = e.target.value;
+
+    var name = document.getElementById("inputted_name").value;
+
+    alert(prefix + " " + name);
+}
+
+</script>
+
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Problem 5</h1>
+
+    <form>
+
+        <div class="input-section">
+            What is your name?:<br>
+            <input type="text" id="inputted_name">
+        </div>
+
+            <div class="button-section">
+                <p><em>Press a button for a personal greeting:</em></p>
+
+                <input type="button" value="Hello" id="hello-button">
+
+                <input type="button" value="Good Bye" id="bye-button">
+
+                <input type="button" value="Greetings" id="greetings-button">
+
+            </div>
+
+
+    </form>
+
+</div>
+
+</body>
+</html>

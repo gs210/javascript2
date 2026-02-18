@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+
+<!--
+  @author      Gaby Suriel
+  @assignment  JavaScript Part 2
+  @file        js2_4.html
+  @problem     Problem 4
+-->
+
+<head>
+<meta charset="utf-8">
+<title>Problem 4</title>
+
+<style>
+body {
+    background-color: #f8f5ef;
+    font-family: Georgia, "Times New Roman", serif;
+    color: #0b1f3a;
+}
+
+.container {
+    width: 80%;
+    max-width: 700px;
+    margin: 60px auto;
+    background: #ffffff;
+    padding: 40px;
+    border: 1px solid #d8d2c8;
+}
+
+h1 {
+    text-align: center;
+    font-weight: normal;
+    letter-spacing: 1px;
+}
+
+.input-part,
+.button-part {
+    text-align: center;
+    margin-top: 25px;
+}
+
+input[type=text] {
+    width: 200px;
+    padding: 8px;
+    border: 1px solid #b89b5e;
+}
+
+input[type=button] {
+    background: #0b1f3a;
+    color: #ffffff;
+    border: 1px solid #0b1f3a;
+    padding: 8px 16px;
+    margin: 8px;
+    cursor: pointer;
+    font-family: Georgia, serif;
+}
+
+input[type=button]:hover {
+    background: #ffffff;
+    color: #0b1f3a;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Problem 4</h1>
+
+    <form>
+        <div class="input-part">
+            What is your name?:<br>
+            <input type="text" id="inputted_name">
+        </div>
+
+        <div class="button-part">
+
+            <input type="button" value="Hello" onclick="speak('Hello')">
+
+            <input type="button" value="Good Bye" onclick="speak('Good Bye')">
+
+            <input type="button" value="Greetings" onclick="speak('Greetings')">
+        </div>
+
+    </form>
+</div>
+
+<script>
+
+function speak(prefix)
+{
+    var name = document.getElementById("inputted_name").value;
+
+    alert(prefix + " " + name);
+}
+
+</script>
+
+</body>
+</html>

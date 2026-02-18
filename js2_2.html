@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+
+<!--
+  @author      Gaby Suriel
+  @assignment  JavaScript Part 2
+  @file        js2_2.html
+  @problem     Problem 2
+-->
+
+<head>
+<meta charset="utf-8">
+<title>Problem 2</title>
+
+<style>
+body {
+    background-color: #f8f5ef;
+    font-family: Georgia, "Times New Roman", serif;
+    color: #0b1f3a;
+}
+
+.container {
+    width: 80%;
+    max-width: 700px;
+    margin: 60px auto;
+    background: #ffffff;
+    padding: 40px;
+    border: 1px solid #d8d2c8;
+}
+
+h1 {
+    color: #0b1f3a;
+    text-align: center;
+    font-weight: normal;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+}
+
+#answer {
+    margin-top: 30px;
+    padding: 20px;
+    border: 1px solid #b89b5e;
+    background: #faf9f6;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Problem 2</h1>
+    <div id="answer"></div>
+</div>
+
+<script language="javascript">
+
+function countWords()
+{
+    var sentence = prompt("Input your desired sentence:");
+
+    if (sentence == null || sentence == "")
+    {
+        document.getElementById("answer").innerHTML =
+            "Please retry and provide a sentence. No sentence was inputted.";
+        return;
+    }
+
+    var words = sentence.split(" ");
+
+    var total = words.length;
+
+    document.getElementById("answer").innerHTML =
+        "Sentence: " + sentence + "<br>" +
+        "Number of words: <strong>" + total + "</strong>";
+}
+
+countWords();
+
+</script>
+
+</body>
+</html>
