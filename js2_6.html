@@ -4,13 +4,13 @@
 <!--
   @author      Gaby Suriel
   @assignment  JavaScript Part 2
-  @file        js2_ec.html
-  @problem     Extra Credit
+  @file        js2_6.html
+  @problem     Problem 6
 -->
 
 <head>
 <meta charset="utf-8">
-<title>Extra Credit</title>
+<title>Problem 6</title>
 
 <style>
 body {
@@ -69,11 +69,6 @@ button:hover {
     background: #faf9f6;
     min-height: 40px;
 }
-
-#list-of-states ol {
-    margin: 0;
-    padding-left: 20px;
-}
 </style>
 
 </head>
@@ -81,11 +76,10 @@ button:hover {
 <body>
 
 <div class="container">
-    <h1>Extra Credit</h1>
+    <h1>Problem 6</h1>
 
     <p style="text-align:center; margin-top:15px; letter-spacing:0.5px;">
-        Select a state from the provided list. Click <strong>Add State</strong> to move it below.
-        Added states will be removed from the list. Click <strong>Clear States</strong> to add them back to the list.
+        Select a state from the provided list. Click <strong>Add State</strong> to display it below.
     </p>
 
     <div class="select-section">
@@ -102,88 +96,50 @@ button:hover {
 
 <script>
 
-var availableStates = [
-    "California",
-    "Oregon",
-    "Washington",
-    "Florida",
-    "Maine",
-    "New York",
-    "North Carolina",
-    "South Carolina",
-    "Virginia",
-    "Hawaii"
-];
-
-var userSelected = [];
-
 window.onload = function()
 {
-    selectBox();
-    document.getElementById("add-button").onclick = addState;
-    document.getElementById("clear-button").onclick = clear;
-};
+    var states = [
+        "California",
+        "Oregon",
+        "Washington",
+        "Florida",
+        "Maine",
+        "New York",
+        "North Carolina",
+        "South Carolina",
+        "Virginia",
+        "Hawaii"
+    ];
 
-function selectBox()
-{
     var select = document.getElementById("states");
-    select.innerHTML = "";
 
-    for (var i = 0; i < availableStates.length; i++)
+    for (var i = 0; i < states.length; i++)
     {
         var option = document.createElement("option");
-        option.text = availableStates[i];
-        option.value = availableStates[i];
+        option.text = states[i];
+        option.value = states[i];
         select.add(option);
     }
 
     select.selectedIndex = 0;
-}
+
+    document.getElementById("add-button").onclick = addState;
+    document.getElementById("clear-button").onclick = clear;
+};
 
 function addState()
 {
     var select = document.getElementById("states");
+    var selectedState = select.value;
 
-    if (select.selectedIndex == -1)
-        return;
-
-    var chosenState = select.value;
-
-    userSelected.push(chosenState);
-    select.remove(select.selectedIndex);
-
-    updateList();
-}
-
-function updateList()
-{
     var div = document.getElementById("list-of-states");
-
-    if (userSelected.length == 0)
-    {
-        div.innerHTML = "";
-        return;
-    }
-
-    var statesOutput = "<ol>";
-
-    for (var i = 0; i < userSelected.length; i++)
-    {
-        statesOutput += "<li>" + userSelected[i] + "</li>";
-    }
-
-    statesOutput += "</ol>";
-
-    div.innerHTML = statesOutput;
+    div.innerHTML += selectedState + "<br>";
 }
 
 function clear()
 {
-    userSelected = [];
     document.getElementById("list-of-states").innerHTML = "";
-    selectBox();
 }
-
 
 </script>
 

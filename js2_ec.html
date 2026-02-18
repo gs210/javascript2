@@ -34,21 +34,18 @@ h1 {
     letter-spacing: 1px;
 }
 
-/* Section Layout */
 .select-section,
 .list-section {
     text-align: center;
     margin-top: 30px;
 }
 
-/* Select Box */
 select {
     width: 200px;
     border: 1px solid #b89b5e;
     padding: 5px;
 }
 
-/* Buttons */
 button {
     background: #0b1f3a;
     color: white;
@@ -64,8 +61,7 @@ button:hover {
     color: #0b1f3a;
 }
 
-
-#stateList {
+#list-of-states {
     width: 200px;
     margin: 0 auto;
     padding: 15px;
@@ -74,6 +70,10 @@ button:hover {
     min-height: 40px;
 }
 
+#list-of-states ol {
+    margin: 0;
+    padding-left: 20px;
+}
 </style>
 
 </head>
@@ -83,20 +83,26 @@ button:hover {
 <div class="container">
     <h1>Extra Credit</h1>
 
+    <p style="text-align:center; margin-top:15px; letter-spacing:0.5px;">
+        Select a state from the provided list. Click <strong>Add State</strong> to move it below.
+        Added states will be removed from the list. Click <strong>Clear States</strong> to add them back to the list.
+    </p>
+
     <div class="select-section">
         <select id="states" size="6"></select><br>
-        <button id="addBtn">Add State</button>
+        <button id="add-button">Add State</button>
     </div>
 
     <div class="list-section">
-        <div id="stateList"></div>
-        <button id="clearBtn">Clear States</button>
+        <div id="list-of-states"></div>
+        <button id="clear-button">Clear States</button>
     </div>
+
 </div>
 
 <script>
 
-var original = [
+var availableStates = [
     "California",
     "Oregon",
     "Washington",
@@ -109,80 +115,75 @@ var original = [
     "Hawaii"
 ];
 
-var chosen = [];
+var userSelected = [];
 
 window.onload = function()
 {
-    populateSelect();
-
-    document.getElementById("addBtn").onclick = addState;
-    document.getElementById("clearBtn").onclick = clearStates;
+    selectBox();
+    document.getElementById("add-button").onclick = addState;
+    document.getElementById("clear-button").onclick = clear;
 };
 
-function populateSelect()
+function selectBox()
 {
-    var sel = document.getElementById("states");
+    var select = document.getElementById("states");
+    select.innerHTML = "";
 
-    sel.innerHTML = "";
-
-    for (var i = 0; i < original.length; i++)
+    for (var i = 0; i < availableStates.length; i++)
     {
-        var choice = document.createElement("option");
-        choice.text = original[i];
-        choice.value = original[i];
-
-        sel.add(choice);
+        var option = document.createElement("option");
+        option.text = availableStates[i];
+        option.value = availableStates[i];
+        select.add(option);
     }
 
-    sel.selectedIndex = 0;
+    select.selectedIndex = 0;
 }
 
 function addState()
 {
-    var sel = document.getElementById("states");
+    var select = document.getElementById("states");
 
-    if (sel.selectedIndex == -1)
+    if (select.selectedIndex == -1)
         return;
 
-    var item = sel.value;
+    var chosenState = select.value;
 
-    chosen.push(item);
-
-    sel.remove(sel.selectedIndex);
+    userSelected.push(chosenState);
+    select.remove(select.selectedIndex);
 
     updateList();
 }
 
 function updateList()
 {
-    var box = document.getElementById("stateList");
+    var div = document.getElementById("list-of-states");
 
-    if (chosen.length == 0)
+    if (userSelected.length == 0)
     {
-        box.innerHTML = "";
+        div.innerHTML = "";
         return;
     }
 
-    var s = "<ol>";
+    var statesOutput = "<ol>";
 
-    for (var i = 0; i < chosen.length; i++)
+    for (var i = 0; i < userSelected.length; i++)
     {
-        s += "<li>" + chosen[i] + "</li>";
+        statesOutput += "<li>" + userSelected[i] + "</li>";
     }
 
-    s += "</ol>";
+    statesOutput += "</ol>";
 
-    box.innerHTML = s;
+    div.innerHTML = statesOutput;
 }
 
-function clearStates()
+function clear()
 {
-    chosen = [];
-
-    document.getElementById("stateList").innerHTML = "";
-
-    populateSelect();
+    userSelected = [];
+    document.getElementById("list-of-states").innerHTML = "";
+    selectBox();
 }
+
 
 </script>
 
